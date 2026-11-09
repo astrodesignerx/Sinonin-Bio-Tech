@@ -59,6 +59,12 @@ home folder otherwise becomes the build root. Dev server runs on port 3011.
   the site renders the first row as the header (or tinted quadrants when the
   top-left cell is empty). Takes effect for the client only after
   `pnpm studio:deploy`.
+- **Sanity Studio is on 6.22.0 with React 19.3.1** (2026-11-09), superseding
+  6.9.2 and React 19.2.8. Sanity reported that 6.9.2 to 6.14.0 can lose
+  rich-text edits when you leave a document, fixed in 6.14.1. Went to the latest
+  because `@portabletext/editor` 8.2.12 needs React 19.3. The website package is
+  unchanged. Not live until `pnpm studio:deploy` runs; the change is uncommitted
+  in `studio/package.json` and `pnpm-lock.yaml`.
 - **`bookingUrl` points at HubSpot Meetings**, superseding the `mailto:`
   placeholder.
 
