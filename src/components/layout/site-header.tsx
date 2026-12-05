@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { key: "home", href: "/" },
   { key: "expertise", href: "/expertise" },
   { key: "training", href: "/training" },
+  { key: "sinotam", href: "/sinotam" },
   { key: "reports", href: "/reports" },
   { key: "about", href: "/about" },
   { key: "blog", href: "/blog" },

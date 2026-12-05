@@ -22,6 +22,18 @@ export const site = {
 } as const;
 
 /*
+  Where the SinoTam founding-partner form delivers. For now this is the same
+  FormSubmit alias as every other form, so requests land in contact@.
+
+  Once SinoTam@SinoninBio.tech exists: activate it with FormSubmit (send one
+  test submission to https://formsubmit.co/ajax/SinoTam@SinoninBio.tech and
+  confirm the email), then replace this with
+  `https://formsubmit.co/ajax/<the hashed alias FormSubmit issues>`. As with
+  the token above, the plain address alone redirects nothing until activated.
+*/
+export const SINOTAM_FORMS_ENDPOINT: string = site.formsEndpoint;
+
+/*
   Optional hero video. Set to null to fall back to the still image.
 
   WebM is listed first so browsers that support VP9 take the smaller file. The

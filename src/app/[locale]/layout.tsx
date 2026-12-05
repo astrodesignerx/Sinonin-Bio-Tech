@@ -112,7 +112,7 @@ export default async function LocaleLayout({
   const fields = await getTranslations({ locale, namespace: "expertisePage.sections" });
 
   const searchDocs: SearchDoc[] = [
-    ...["expertise", "training", "reports", "about", "blog", "contact"].map((k) => ({
+    ...["expertise", "training", "sinotam", "reports", "about", "blog", "contact"].map((k) => ({
       href: `/${k === "reports" ? "reports" : k}`,
       title: nav(k),
       kind: nav("searchPage"),

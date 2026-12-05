@@ -7,6 +7,7 @@
     "home": "Home",
     "expertise": "Expertise",
     "training": "Training",
+    "sinotam": "SinoTam",
     "reports": "Market Reports",
     "about": "About Us",
     "blog": "Blog",
@@ -176,6 +177,10 @@
       "title": "Expert Training | Sinonin Biotech",
       "description": "Tailored workforce training in protein chemistry, food enzymology and palatant development, for new product development and troubleshooting."
     },
+    "sinotam": {
+      "title": "SinoTam, Dog and Cat Food Formulation Software | Sinonin Biotech",
+      "description": "Check and optimise dog and cat recipes with your own ingredient data: live checks against FEDIAF 2025 and EU legal maxima, lower-cost suggestions and real-time cost. Runs on your PC."
+    },
     "reports": {
       "title": "Market Reports | Sinonin Biotech",
       "description": "Free market research reports: insect proteins, vegan palatants, vegan petfood and the petcare market."
@@ -307,6 +312,154 @@
     "ctaTitle": "Build your team's expertise",
     "ctaBody": "Tell us about your upskilling needs and we will propose a tailored training package. We welcome requests from groups, and group bookings attract a discount."
   },
+  "sinotamPage": {
+    "name": "SinoTam",
+    "maker": "by Sinonin Biotech GmbH",
+    "title": "Check and optimise dog and cat recipes using your own ingredient data",
+    "tagline": "A clever product development tool, created by Formulators, for Formulators.",
+    "ctaPrimary": "Become a Founding Partner",
+    "ctaSecondary": "See it in action",
+    "heroImageAlt": "The SinoTam Check panel for a recipe with no issues: 89.7 % dry matter, 374 kcal ME per 100 g as fed, 417 kcal ME per 100 g dry matter, cost 0.751 per kg and a Ca:P ratio of 2.00:1, above a table of minerals and trace elements set against FEDIAF minimum and maximum values and EU legal maxima, each marked OK or No data.",
+    "whyEyebrow": "Why SinoTam",
+    "whyTitle": "One tool, from standard to special",
+    "doesLabel": "What it does for you",
+    "does": [
+      {
+        "title": "Live checks",
+        "body": "Against FEDIAF 2025 and selected EU legal maxima, while you formulate."
+      },
+      {
+        "title": "Suggest from your raws",
+        "body": "Find a lower-cost formula using your ingredients and constraints."
+      },
+      {
+        "title": "Real-time recipe cost",
+        "body": "Price per kg, per tonne and per 1000 kcal updates with every change."
+      }
+    ],
+    "trustLabel": "Why you can trust it",
+    "trust": [
+      {
+        "title": "Product developer know-how",
+        "body": "Developed bottom up by petfood product developers who formulate every day."
+      },
+      {
+        "title": "Every diet, its own rules",
+        "body": "Standard, vegetarian, vegan and veterinary: the right limits and checks for each."
+      },
+      {
+        "title": "Private by design",
+        "body": "Runs on your PC. Your recipes never leave it, and we cannot see your copy."
+      }
+    ],
+    "checksEyebrow": "Our strongest edge",
+    "checksTitle": "Live checks against FEDIAF 2025 and selected EU legal maxima",
+    "checks": [
+      {
+        "title": "FEDIAF 2025, cited",
+        "body": "Every limit per species and life stage, energy-corrected to 400 kcal ME, with table and page shown."
+      },
+      {
+        "title": "EU legal maxima are law",
+        "body": "Copper, zinc, iodine, iron, manganese, selenium and vitamin D on dry matter. Your own rules never override them."
+      },
+      {
+        "title": "Rules by product type",
+        "body": "Complete, functional claim, veterinary diet or complementary: the right limits apply automatically."
+      },
+      {
+        "title": "How to fix, live",
+        "body": "Concrete swaps between your raws, applied in one click. Premix and must-haves stay locked."
+      },
+      {
+        "title": "No guesses",
+        "body": "A value nobody has analysed shows as “No data”, never as a pass."
+      }
+    ],
+    "checksImageAlt": "The SinoTam recipe editor: a raw material search, five ingredients with their share of the batch, min and max for Suggest and price per kg, a 1,000 kg batch totalling 100 %, a flag that the recipe has no vitamin-mineral premix yet, and a Ca:P ratio of 1.53.",
+    "checksCaption": "The recipe editor flags what is missing, such as the premix, while you are still building the recipe.",
+    "exampleEyebrow": "Worked example",
+    "exampleTitle": "One recipe, start to finish",
+    "exampleIntro": "Adult dog, dry. Raw materials from Feedtables, an example premix, prices you type in.",
+    "steps": [
+      {
+        "step": "1",
+        "title": "First draft",
+        "body": "Six raws, no premix yet",
+        "issues": "7 issues",
+        "cost": "€0.74 / kg"
+      },
+      {
+        "step": "2",
+        "title": "Premix and minerals added",
+        "body": "Premix locked at 1 %",
+        "issues": "4 issues",
+        "cost": "€0.80 / kg"
+      },
+      {
+        "step": "3",
+        "title": "Suggest, one click",
+        "body": "Inside your min and max per raw",
+        "issues": "0 flagged issues",
+        "cost": "€0.75 / kg"
+      }
+    ],
+    "exampleSaving": "€50 less per tonne than the premix draft.",
+    "exampleNoData": "3 nutrients could not be checked because data was missing.",
+    "exampleImageAlt": "SinoTam’s Suggest result: the proposed formula meets every FEDIAF limit the raw material data covers. Ten raw materials are listed with current and proposed percentages; issues fall from 4 to 0 and cost per kg from 0.80 to 0.75. Iodine, vitamin A and vitamin D are listed as not checked for lack of data, and the premix is kept at 1.00 %.",
+    "dietsEyebrow": "One switch, the right rules",
+    "dietsTitle": "Standard to special nutrition, in one tool",
+    "diets": [
+      {
+        "title": "Standard, vegetarian or vegan",
+        "body": "Choose the diet once. Raw materials that do not fit are flagged, and Suggest leaves them out."
+      },
+      {
+        "title": "The must-haves come with it",
+        "body": "A vegan dog brings taurine, DL-methionine, B12 from the premix, non-animal vitamin D and algal oil as rules."
+      },
+      {
+        "title": "Risks named per species",
+        "body": "Vegan cat food is marked for veterinary supervision. B12, vitamin D source, arachidonic acid and phytate are checked."
+      },
+      {
+        "title": "Alternative proteins built in",
+        "body": "Insect, yeast, mycoprotein, algae, pea, faba and potato, with protein by origin on screen."
+      },
+      {
+        "title": "Special purposes",
+        "body": "Functional claims and veterinary diets with their own limits, next to complete and complementary foods."
+      }
+    ],
+    "dietsImageAlt": "SinoTam’s diet checks for a vegan cat food: a veterinary supervision flag, protein by origin (plant 94 %, microbial 6 %), and risk and watch notes on taurine, vitamin D, preformed vitamin A, arachidonic acid, vitamin B12, L-carnitine, iron and zinc availability, and protein digestibility.",
+    "privacyTitle": "Your recipes stay yours",
+    "privacyNote": "Optional USDA search sends only your search terms.",
+    "privacy": [
+      {
+        "title": "Runs on your PC",
+        "body": "No cloud account required."
+      },
+      {
+        "title": "Import Excel files locally",
+        "body": "Recipes and ingredient data stay on your PC."
+      },
+      {
+        "title": "Offline licence key",
+        "body": "The app checks your key on your PC."
+      }
+    ],
+    "partnerEyebrow": "Founding partners",
+    "partnerTitle": "Become a founding partner",
+    "partnerIntro": "We are opening SinoTam to a small group of formulation teams before launch.",
+    "offerTitle": "3 months free",
+    "offerBody": "Use SinoTam on your Windows PC.",
+    "offerNote": "Founding-partner pricing is available if you continue.",
+    "askTitle": "What we ask",
+    "askBody": "Try it on a few recipes with your own data.",
+    "askNote": "Share a short feedback sheet and join one call.",
+    "formTitle": "Reply for a walkthrough",
+    "formBody": "Bring one recipe you already formulate. We’ll send the Windows tester pack and a personal key that expires after your 3-month trial."
+  },
   "reportsPage": {
     "title": "Market Reports",
     "intro": "Free research reports from our ongoing market intelligence, request any report and we will send it to your inbox.",
@@ -395,7 +548,12 @@
     "errorBody": "Your message could not be sent. Please try again or email us directly at contact@sinoninbio.tech.",
     "reportSubmit": "Request Report",
     "reportSuccessTitle": "Report requested",
-    "reportSuccessBody": "Thank you, we will send the report to your email address shortly."
+    "reportSuccessBody": "Thank you, we will send the report to your email address shortly.",
+    "partnerCompany": "Company",
+    "partnerMessage": "What do you formulate? (optional)",
+    "partnerSubmit": "Request a Walkthrough",
+    "partnerSuccessTitle": "Request received",
+    "partnerSuccessBody": "Thank you. We will be in touch to arrange your walkthrough, the Windows tester pack and your personal key."
   },
   "footer": {
     "tagline": "Disruptive innovation in alternative proteins and palatability enhancers, from our knowledge bank to your next product.",

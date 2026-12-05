@@ -16,15 +16,28 @@ const inputCls =
   "w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink transition focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/20";
 const labelCls = "block text-sm font-medium text-ink";
 
+/*
+  contact  general enquiry: phone (optional) and a required message
+  report   report request: company (optional), no message
+  partner  SinoTam founding-partner request: company (required) and an
+           optional message
+*/
+type Variant = "contact" | "report" | "partner";
+
 export default function LeadForm({
   variant,
   subject,
+  endpoint = site.formsEndpoint,
 }: {
-  variant: "contact" | "report";
+  variant: Variant;
   subject: string;
+  /** FormSubmit endpoint; defaults to the contact@ inbox. */
+  endpoint?: string;
 }) {
   const t = useTranslations("form");
   const [status, setStatus] = useState<Status>("idle");
+  const asksCompany = variant !== "contact";
+  const asksMessage = variant !== "report";
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,7 +47,7 @@ export default function LeadForm({
 
     setStatus("submitting");
     try {
-      const res = await fetch(site.formsEndpoint, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -62,14 +75,19 @@ export default function LeadForm({
   }
 
   if (status === "success") {
+    const success = {
+      contact: ["successTitle", "successBody"],
+      report: ["reportSuccessTitle", "reportSuccessBody"],
+      partner: ["partnerSuccessTitle", "partnerSuccessBody"],
+    }[variant];
     return (
       <div className="rounded-2xl border border-leaf/30 bg-mist p-6">
         <CheckCircle size={28} weight="fill" className="text-leaf" />
         <h3 className="mt-3 font-display text-lg font-semibold tracking-tight">
-          {t(variant === "report" ? "reportSuccessTitle" : "successTitle")}
+          {t(success[0])}
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-          {t(variant === "report" ? "reportSuccessBody" : "successBody")}
+          {t(success[1])}
         </p>
       </div>
     );
@@ -131,27 +149,42 @@ export default function LeadForm({
 
       <div className="space-y-2">
         <label htmlFor={`extra-${variant}`} className={labelCls}>
-          {variant === "report" ? t("company") : t("phone")}
+          {variant === "partner" ? (
+            <>
+              {t("partnerCompany")} <span className="text-leaf">*</span>
+            </>
+          ) : asksCompany ? (
+            t("company")
+          ) : (
+            t("phone")
+          )}
         </label>
         <input
           id={`extra-${variant}`}
-          name={variant === "report" ? "company" : "phone"}
-          type={variant === "report" ? "text" : "tel"}
-          autoComplete={variant === "report" ? "organization" : "tel"}
+          name={asksCompany ? "company" : "phone"}
+          type={asksCompany ? "text" : "tel"}
+          autoComplete={asksCompany ? "organization" : "tel"}
+          required={variant === "partner"}
           className={inputCls}
         />
       </div>
 
-      {variant === "contact" && (
+      {asksMessage && (
         <div className="space-y-2">
-          <label htmlFor="message-contact" className={labelCls}>
-            {t("message")} <span className="text-leaf">*</span>
+          <label htmlFor={`message-${variant}`} className={labelCls}>
+            {variant === "partner" ? (
+              t("partnerMessage")
+            ) : (
+              <>
+                {t("message")} <span className="text-leaf">*</span>
+              </>
+            )}
           </label>
           <textarea
-            id="message-contact"
+            id={`message-${variant}`}
             name="message"
-            required
-            rows={5}
+            required={variant === "contact"}
+            rows={variant === "partner" ? 4 : 5}
             className={`${inputCls} resize-y`}
           />
         </div>
@@ -208,7 +241,9 @@ export default function LeadForm({
           ? t("submitting")
           : variant === "report"
             ? t("reportSubmit")
-            : t("submit")}
+            : variant === "partner"
+              ? t("partnerSubmit")
+              : t("submit")}
       </button>
     </form>
   );

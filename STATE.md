@@ -1,6 +1,6 @@
 # Sinonin Biotech website: project state
 
-Last updated 2026-11-04. This file records the present state, not the history.
+Last updated 2026-12-05. This file records the present state, not the history.
 
 ## Goal and hard constraints
 
@@ -115,9 +115,17 @@ GitHub Actions secrets for deployed and scheduled use):
 `contact@sinoninbio.tech`. The token in `src/lib/config.ts` is FormSubmit's
 hashed alias for that address. Changing the destination address means activating
 the new address with FormSubmit and replacing the token; editing the address
-alone redirects nothing.
+alone redirects nothing. The SinoTam founding-partner form (`/sinotam`) posts
+to `SINOTAM_FORMS_ENDPOINT`, which for now is the same contact@ alias; its
+requests arrive with the subject "SinoTam founding partner request".
 
 ## Open questions
+
+- **Pending:** `SinoTam@SinoninBio.tech` is to be set up. Once it exists,
+  activate it with FormSubmit and point `SINOTAM_FORMS_ENDPOINT` in
+  `src/lib/config.ts` at its hashed alias (steps in the comment there). Until
+  then SinoTam requests land in contact@, and the page shows no SinoTam@
+  address.
 
 - **Client action:** the post `why-is-africa-still-importing-the-protein-it-could-make`
   has two unfilled image placeholders on WordPress (`SWOT_IMAGE_URL`,

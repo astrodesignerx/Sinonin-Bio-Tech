@@ -16,6 +16,7 @@ import FooterNav from "./footer-nav";
 const EXPLORE_ITEMS = [
   { key: "expertise", href: "/expertise" },
   { key: "training", href: "/training" },
+  { key: "sinotam", href: "/sinotam" },
   { key: "reports", href: "/reports" },
   { key: "about", href: "/about" },
   { key: "blog", href: "/blog" },

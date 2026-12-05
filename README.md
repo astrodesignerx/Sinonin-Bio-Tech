@@ -34,12 +34,12 @@ links are redirected in `next.config.ts`.
 
 ## Site config (`src/lib/config.ts`)
 
-- **Forms** post to a FormSubmit AJAX endpoint delivering to `contact@sinoninbio.tech`. Note: the **first-ever submission triggers a one-time confirmation email** to that address. The owner must click confirm once, then all submissions arrive directly.
+- **Forms** post to a FormSubmit AJAX endpoint delivering to `contact@sinoninbio.tech`. Note: the **first-ever submission triggers a one-time confirmation email** to that address. The owner must click confirm once, then all submissions arrive directly. The SinoTam form posts to `SINOTAM_FORMS_ENDPOINT`, currently the same contact@ alias; see the comment there for switching it to SinoTam@.
 - **Booking URL** points at HubSpot Meetings (`bookingUrl`).
 
 ## Pages
 
-Home, Expertise (four anchored pillar sections), Training, Market Reports hub + four report pages with request forms (`/reports/[slug]`), About, Contact, Blog, Impressum, Datenschutz.
+Home, Expertise (four anchored pillar sections), Training, SinoTam (`/sinotam`, product page for the formulation tool with a founding-partner request form), Market Reports hub + four report pages with request forms (`/reports/[slug]`), About, Contact, Blog, Impressum, Datenschutz.
 
 ## Content
 
