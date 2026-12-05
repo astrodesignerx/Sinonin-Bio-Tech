@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   ArrowDown,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle,
   CheckSquare,
   CurrencyEur,
@@ -25,12 +26,14 @@ import Magnetic from "@/components/ui/magnetic";
 import Reveal from "@/components/ui/reveal";
 import SectionHeader from "@/components/ui/section-header";
 import Screenshot from "@/components/sinotam/screenshot";
+import YouTubeEmbed from "@/components/ui/youtube-embed";
 
 /*
   The SinoTam product page, built from the partner deck (Content/
-  SinoTam-Formulation-Tool.pdf). Sections follow the deck's order: benefits,
-  live checks, a worked recipe, special diets, privacy, then the
-  founding-partner offer, which is where every CTA on the page points.
+  SinoTam-Formulation-Tool.pdf). After the hero comes the 30-second demo video,
+  then the deck's order: benefits, live checks, a worked recipe, special diets,
+  privacy, then the founding-partner offer, which is where every "partner" CTA
+  on the page points.
 
   Each screenshot appears once. The deck shows the Check panel twice (cover and
   slide 3); here it leads the hero, and the live-checks section shows the
@@ -44,6 +47,10 @@ type Step = Item & { step: string; issues: string; cost: string };
 const DOES_ICONS = [CheckSquare, MagicWand, CurrencyEur] as const;
 const TRUST_ICONS = [Lightbulb, Leaf, LockSimple] as const;
 const PRIVACY_ICONS = [Desktop, DownloadSimple, Key] as const;
+
+/* "#SinoTam - #petfood #formulation in 30 seconds", on the company's own
+   YouTube channel (@SinoninBiotech). The poster is its thumbnail, self-hosted. */
+const DEMO_VIDEO_ID = "UI2J9EVwTaM";
 
 const LABEL = "font-mono text-[11px] uppercase tracking-[0.22em] text-ink-muted";
 const BADGE = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full";
@@ -121,7 +128,7 @@ function SinoTamContent() {
                 </a>
               </Magnetic>
               <a
-                href="#example"
+                href="#video"
                 className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition motion-press hover:border-ink/40 active:translate-y-px"
               >
                 {t("ctaSecondary")}
@@ -144,11 +151,50 @@ function SinoTamContent() {
       </section>
 
       {/*
+        The demo video, where "See it in action" lands. A mist band, which also
+        keeps the hero and the Why section from running together on paper. It
+        sits in the same white frame as the screenshots.
+      */}
+      <section id="video" className="scroll-mt-28 bg-mist">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+          <SectionHeader
+            eyebrow={t("videoEyebrow")}
+            title={t("videoTitle")}
+            intro={t("videoIntro")}
+          />
+
+          <Reveal order={1} className="mx-auto mt-12 max-w-5xl">
+            <div className="rounded-2xl border border-line bg-white p-2 shadow-card sm:p-3">
+              <YouTubeEmbed
+                videoId={DEMO_VIDEO_ID}
+                title={t("videoTitle")}
+                poster="/images/sinotam/video-poster.webp"
+                playLabel={t("videoPlay")}
+                sizes="(max-width: 1024px) 100vw, 1000px"
+              />
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <p className="text-xs leading-relaxed text-ink-muted">{t("videoNote")}</p>
+              <a
+                href={`https://www.youtube.com/watch?v=${DEMO_VIDEO_ID}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf transition motion-press hover:text-forest"
+              >
+                {t("videoWatch")}
+                <ArrowUpRight size={14} weight="bold" />
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/*
         Why SinoTam. The deck splits its six claims into two rows, what the
         tool does and why to trust it, and tells them apart by colour. Same
         here: white cards for the features, forest for the trust row.
       */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <SectionHeader eyebrow={t("whyEyebrow")} title={t("whyTitle")} />
 
         <h3 className={`${LABEL} mt-12`}>{t("doesLabel")}</h3>
