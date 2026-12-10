@@ -1,6 +1,6 @@
 # Sinonin Biotech website: project state
 
-Last updated 2026-12-05. This file records the present state, not the history.
+Last updated 2026-12-10. This file records the present state, not the history.
 
 ## Goal and hard constraints
 
@@ -121,10 +121,11 @@ requests arrive with the subject "SinoTam founding partner request".
 
 ## Open questions
 
-- **Pending:** `SinoTam@SinoninBio.tech` is to be set up. Once it exists,
-  activate it with FormSubmit and point `SINOTAM_FORMS_ENDPOINT` in
-  `src/lib/config.ts` at its hashed alias (steps in the comment there). Until
-  then SinoTam requests land in contact@, and the page shows no SinoTam@
+- **Pending:** `SinoTam@SinoninBio.tech` exists and the FormSubmit activation
+  email has been triggered; awaiting the owner's "Activate Form" click and
+  issued hashed alias to switch `SINOTAM_FORMS_ENDPOINT` in `src/lib/config.ts`
+  (FormSubmit's `/ajax/` route returns HTTP 500 before activation, so requests
+  stay routed to `contact@` until confirmed). The page shows no `SinoTam@`
   address.
 
 - **Client action:** the post `why-is-africa-still-importing-the-protein-it-could-make`

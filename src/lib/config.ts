@@ -25,11 +25,11 @@ export const site = {
   Where the SinoTam founding-partner form delivers. For now this is the same
   FormSubmit alias as every other form, so requests land in contact@.
 
-  Once SinoTam@SinoninBio.tech exists: activate it with FormSubmit (send one
-  test submission to https://formsubmit.co/ajax/SinoTam@SinoninBio.tech and
-  confirm the email), then replace this with
-  `https://formsubmit.co/ajax/<the hashed alias FormSubmit issues>`. As with
-  the token above, the plain address alone redirects nothing until activated.
+  SinoTam@SinoninBio.tech now exists and the FormSubmit activation email was
+  triggered via standard POST to https://formsubmit.co/SinoTam@SinoninBio.tech
+  (note: `/ajax/` returns HTTP 500 until the address is activated). Once the
+  owner clicks "Activate Form" in that email, replace this with
+  `https://formsubmit.co/ajax/<the hashed alias FormSubmit issues>`.
 */
 export const SINOTAM_FORMS_ENDPOINT: string = site.formsEndpoint;
 
